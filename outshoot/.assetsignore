@@ -1,0 +1,6 @@
+.assetsignore
+wrangler.jsonc
+site-worker.js
+README.md
+test
+.wrangler
