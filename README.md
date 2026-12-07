@@ -15,6 +15,7 @@ domain root or under a subpath.
 | `favicon.svg` | The site icon |
 | `img/` | One real reel and the app photographed on it (see `img/CREDITS.md`); `hero-reel.mp4` is the muted loop in the hero phone. The landing page crops them in CSS (`.crop` with `--x/--y/--w/--h` in pixels of the 1280x820 original) |
 | `wrangler.jsonc`, `site-worker.js`, `.assetsignore` | How Cloudflare serves this site (see below) |
+| `outshoot/` | The Outshoot phone-app site for `outshoot.studio`: home, support, terms, privacy, its own stylesheet and Worker. Not part of this site's assets (see `.assetsignore`). See "Outshoot site" below |
 | `worker/` | The Cloudflare Worker behind `dl.getreelstudio.com`: paid downloads, the update manifest, the release tool. Its own README |
 
 ## License
@@ -53,6 +54,27 @@ Set each Payment Link's "after payment" redirect to the thanks page on the publi
 download links from the Worker.
 
 Use `<site>/terms.html` and `<site>/privacy.html` for the Stripe ToS and privacy URLs.
+
+## Outshoot site
+
+`outshoot/` is a separate assets-only Worker named `outshoot-site` (`outshoot/wrangler.jsonc`) for the phone app's
+home page, `/support`, `/terms` and `/privacy`. No JavaScript, one stylesheet, system fonts. Each page is one HTML file,
+and the copy is in that file. `terms.html` and `privacy.html` hold the phone-app legal text. The plan names, prices and limits appear on the home, support and
+terms pages, and a test fails if they differ.
+
+Merging does not publish. Once `outshoot.studio` is a zone on the Cloudflare account, from `outshoot/`:
+
+```
+npx wrangler deploy
+```
+
+Preview locally with `npx wrangler dev --local-protocol https` in `outshoot/` (the custom-domain route makes plain
+http redirect to https), then `curl -k` or open `https://127.0.0.1:8787`.
+
+Checks, from the repository root, no install needed: `node --test outshoot/test/pages.test.mjs`. They check every link and anchor,
+the plan figures, that no page needs JavaScript or has an em dash, and the redirects in both site Workers.
+
+`getreelstudio.com/support` redirects to `https://outshoot.studio/support` (`site-worker.js`).
 
 ## Placeholders to replace
 
