@@ -67,7 +67,7 @@
 <li><strong>Video takes and uploads:</strong> the videos you film in the App or pick from your device. They show your face and record your voice, and they may show other people, places, and things.</li>
 <li><strong>Reference videos:</strong> videos you add to show the style you want, for example a reel you saved with Instagram&#39;s or TikTok&#39;s own download button or recorded from your screen. <strong>We never fetch videos from a link.</strong></li>
 <li><strong>Songs:</strong> audio files you add from your device. They are kept in your song library so you can use them in later projects. <strong>We never download music from a link.</strong></li>
-<li><strong>Pictures the AI adds:</strong> when our AI editor needs a picture, it searches public sources for images that are in the public domain or available under a Creative Commons license (CC0, CC BY, or CC BY-SA), and records each image&#39;s source, author, and license, which we show you before you post.</li>
+<li><strong>Pictures the AI adds:</strong> when our AI editor needs a picture, it searches Openverse for images that are in the public domain or available under a Creative Commons license (CC0, Public Domain Mark, or CC BY), and records each image&#39;s source, author, and license, which we show you before you post.</li>
 <li><strong>Finished reels:</strong> the videos we render for you.</li>
 <li><strong>Written content:</strong> the transcript of what is said in your videos, your scripts, plans, the messages you exchange with our AI editor (the &quot;threads&quot;), your notes and requested changes, and the history of edits made to your project.</li>
 <li><strong>Posting details:</strong> if you tell us where you posted a reel, the link to that post.</li>
@@ -112,7 +112,7 @@
 <h3 id="3-3-voices">3.3 Voices</h3>
 <p>We transcribe what is said in your videos so the AI editor can work with your words. We keep the <strong>transcript</strong> as part of your project (<strong>Section 8</strong>). We do not analyze your voice to identify you.</p>
 <h3 id="3-4-what-the-ai-sees">3.4 What the AI Sees</h3>
-<p>So that our AI editor can see your video, we send it still frames from your video, along with the transcript and your project details. Those frames are processed by our AI providers, as described in <strong>Section 5.2</strong>. Frames saved in a project&#39;s threads are removed when the project&#39;s video files are deleted (<strong>Section 8</strong>).</p>
+<p>So that our AI editor can see your video, we send it still frames from your video, along with the transcript and your project details. Those frames are processed by our AI provider, as described in <strong>Section 5.2</strong>. Frames saved in a project&#39;s threads are removed when the project&#39;s video files are deleted (<strong>Section 8</strong>).</p>
 <hr>
 <h2 id="4-how-we-use-your-information">4. How We Use Your Information</h2>
 <h3 id="4-1-operating-the-service">4.1 Operating the Service</h3>
@@ -127,7 +127,7 @@
 <h3 id="4-2-ai-editing">4.2 AI Editing</h3>
 <p>Our AI editor automatically produces edits, scripts, and suggestions from your videos and instructions. <strong>These are suggestions, not decisions about you.</strong> You review every edit and choose whether to use, change, or post it. This processing does not produce legal or similarly significant effects.</p>
 <h3 id="4-3-improving-outshoot-with-your-projects">4.3 Improving Outshoot With Your Projects</h3>
-<p>We use everything in your projects, videos, songs, reference videos, pictures, transcripts, threads, notes, and edit history, to test, train, and improve Outshoot&#39;s editing, including AI tools and models we build. This does not allow our AI providers to train their own models on your projects (<strong>Section 5.2</strong>). Members of our team and AI tools we run review projects for this purpose.</p>
+<p>We use everything in your projects, videos, songs, reference videos, pictures, transcripts, threads, notes, and edit history, to test, train, and improve Outshoot&#39;s editing, including AI tools and models we build. This does not allow our AI provider to train its own models on your projects (<strong>Section 5.2</strong>). Members of our team and AI tools we run review projects for this purpose.</p>
 <p>You agree to this use with a checkbox when you sign up. The Service is not available without this agreement in this version. This use is limited by the retention periods in <strong>Section 8</strong>: video files are used only until they are deleted, and nothing is used after you delete your account. Deleting your content does not undo improvements already made to our tools with it.</p>
 <h3 id="4-4-access-by-our-team">4.4 Access by Our Team</h3>
 <p>Authorized members of our team may access your projects to provide support, investigate problems, and improve Outshoot. They are bound by confidentiality obligations. Customer projects stay on our company systems: our team reviews them there and does not copy them to personal devices or personal accounts.</p>
@@ -146,7 +146,7 @@
 <li>Occasional emails about new features, tips, and offers. Every one has an unsubscribe link, and unsubscribing does not affect your account or the transactional emails above.</li>
 </ul>
 <h3 id="4-7-analytics">4.7 Analytics</h3>
-<p>We measure how the Service is used to fix bugs, prioritize features, and improve the Service, for example which screens are opened, which buttons are tapped, how long edits take, how many rounds of changes an edit needs, and subscription conversion and renewal events. We use PostHog to collect and analyze these events, and Sentry to collect crash reports (<strong>Section 5.2</strong>). We do not record your screen or replay your sessions, and our analytics do not capture the contents of your projects. We do not share individual-level usage data with any third party other than these service providers.</p>
+<p>We measure how the Service is used to fix bugs, prioritize features, and improve the Service, for example which screens are opened, which buttons are tapped, how long edits take, how many rounds of changes an edit needs, and subscription conversion and renewal events. We use Sentry to collect crash reports (<strong>Section 5.2</strong>). We do not record your screen or replay your sessions, and our analytics do not capture the contents of your projects. We do not share individual-level usage data with any third party other than these service providers.</p>
 <h3 id="4-8-legal-compliance">4.8 Legal Compliance</h3>
 <ul>
 <li>Responding to legal process (subpoenas, court orders) when properly served.</li>
@@ -180,16 +180,11 @@
 </tr>
 <tr>
 <td>Supabase</td>
-<td>Database and sign-in</td>
-<td>Account information, subscription status, authentication metadata</td>
+<td>Sign-in</td>
+<td>Account information, authentication metadata</td>
 </tr>
 <tr>
 <td>Anthropic</td>
-<td>AI models that plan and edit your videos, including testing models on projects</td>
-<td>Transcripts, still frames from your videos, scripts, notes, and project details</td>
-</tr>
-<tr>
-<td>OpenAI</td>
 <td>AI models that plan and edit your videos, including testing models on projects</td>
 <td>Transcripts, still frames from your videos, scripts, notes, and project details</td>
 </tr>
@@ -215,13 +210,8 @@
 </tr>
 <tr>
 <td>Google</td>
-<td>AI models that plan and edit your videos, including testing models on projects; and our support mailbox</td>
-<td>Transcripts, still frames from your videos, scripts, notes, and project details; support emails</td>
-</tr>
-<tr>
-<td>PostHog</td>
-<td>Product analytics</td>
-<td>Usage events, device information, an account identifier</td>
+<td>Our support mailbox</td>
+<td>Support emails</td>
 </tr>
 <tr>
 <td>Sentry</td>
@@ -235,10 +225,10 @@
 </tr>
 </tbody></table>
 </div>
-<p><strong>About our AI providers specifically.</strong> To plan and edit your videos, we use AI models from Anthropic, OpenAI, and Google, and we may test models from these providers on your projects, including on still frames from your videos, transcripts, scripts, and notes, to compare quality, speed, and cost. We use each provider through our company&#39;s commercial API accounts, not through personal or consumer subscriptions. Each provider&#39;s commercial API terms bar that provider from training its own models on the content we send. The AI data-sharing screen in the App names every AI provider in use. Our use of Anthropic&#39;s API is governed by Anthropic&#39;s Commercial Terms of Service, which incorporate Anthropic&#39;s Data Processing Addendum by reference. Under those terms, Anthropic may not train its models on the content we send. Separately, Anthropic&#39;s published data-retention practice is to delete API inputs and outputs within <strong>thirty (30) days</strong>, and to retain them for up to two years where a request has been flagged for violating Anthropic&#39;s usage policies.</p>
+<p><strong>About our AI provider specifically.</strong> To plan and edit your videos, we use AI models from Anthropic, and we may test Anthropic models on your projects, including on still frames from your videos, transcripts, scripts, and notes, to compare quality, speed, and cost. We use Anthropic through our company&#39;s commercial API account, not through a personal or consumer subscription. Anthropic&#39;s commercial API terms bar it from training its own models on the content we send. The AI data-sharing screen in the App names the AI provider in use. Our use of Anthropic&#39;s API is governed by Anthropic&#39;s Commercial Terms of Service, which incorporate Anthropic&#39;s Data Processing Addendum by reference. Under those terms, Anthropic may not train its models on the content we send. Separately, Anthropic&#39;s published data-retention practice is to delete API inputs and outputs within <strong>thirty (30) days</strong>, and to retain them for up to two years where a request has been flagged for violating Anthropic&#39;s usage policies.</p>
 <p>We may update this list as our infrastructure changes; material changes will be reflected in the version history of this policy.</p>
 <h3 id="5-3-picture-searches">5.3 Picture Searches</h3>
-<p>When our AI editor looks for a picture, our servers send search words to public image sources: Openverse, Wikimedia Commons, Wikidata, and Simple Icons. The search words are chosen by the AI from your project, usually from what is said in your video. These searches come from our servers, not your device, and include no account information.</p>
+<p>When our AI editor looks for a picture, our servers send search words to a public image source, Openverse. The search words are chosen by the AI from your project, usually from what is said in your video. These searches come from our servers, not your device, and include no account information.</p>
 <h3 id="5-4-for-legal-reasons">5.4 For Legal Reasons</h3>
 <p>We may disclose information when we believe in good faith that disclosure is required to:</p>
 <ul>
@@ -402,7 +392,7 @@
 <p>The App is a native mobile application, which does not use HTTP cookies in the browser sense. We do use:</p>
 <ul>
 <li><strong>Local storage on your device</strong> for session tokens, cached project data, and app preferences.</li>
-<li><strong>Software development kits (SDKs)</strong> from our service providers listed in <strong>Section 5.2</strong>, including PostHog for analytics and Sentry for crash reports.</li>
+<li><strong>Software development kits (SDKs)</strong> from our service providers listed in <strong>Section 5.2</strong>, including Sentry for crash reports.</li>
 </ul>
 <p>We do <strong>not</strong> use third-party advertising SDKs, advertising cookies, or cross-app tracking SDKs.</p>
 <hr>
