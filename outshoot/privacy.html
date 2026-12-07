@@ -146,7 +146,7 @@
 <li>Occasional emails about new features, tips, and offers. Every one has an unsubscribe link, and unsubscribing does not affect your account or the transactional emails above.</li>
 </ul>
 <h3 id="4-7-analytics">4.7 Analytics</h3>
-<p>We measure how the Service is used to fix bugs, prioritize features, and improve the Service, for example which screens are opened, which buttons are tapped, how long edits take, how many rounds of changes an edit needs, and subscription conversion and renewal events. We use Sentry to collect crash reports (<strong>Section 5.2</strong>). We do not record your screen or replay your sessions, and our analytics do not capture the contents of your projects. We do not share individual-level usage data with any third party other than these service providers.</p>
+<p>We measure how the Service is used to fix bugs, prioritize features, and improve the Service, for example which screens are opened, which buttons are tapped, how long edits take, how many rounds of changes an edit needs, and subscription conversion and renewal events. We use Sentry to collect crash reports (<strong>Section 5.2</strong>). We do not record your screen or replay your sessions, and our analytics do not capture the contents of your projects. We do not share individual-level usage data with any third party other than Sentry.</p>
 <h3 id="4-8-legal-compliance">4.8 Legal Compliance</h3>
 <ul>
 <li>Responding to legal process (subpoenas, court orders) when properly served.</li>
@@ -362,7 +362,7 @@
 <p>Data security is a shared responsibility between us and our cloud providers. The measures below describe what each side handles:</p>
 <ul>
 <li><strong>In transit:</strong> all client-server communication uses TLS 1.2 or higher (handled by our cloud providers, including Cloudflare and Supabase).</li>
-<li><strong>At rest:</strong> stored data is encrypted by our providers&#39; defaults (Supabase for account data).</li>
+<li><strong>At rest:</strong> account data held by Supabase and backups held by Cloudflare are encrypted by those providers&#39; defaults.</li>
 <li><strong>Access control:</strong> each creator&#39;s projects are kept separate from other creators&#39; on our servers. Access to customer projects is limited to authorized team members who need it. Customer projects stay on our company systems: our team reviews them there and does not copy them to personal devices or personal accounts.</li>
 <li><strong>Secrets management:</strong> service credentials, API keys, and webhook secrets are stored in a secrets manager and rotated on incident.</li>
 <li><strong>Incident response:</strong> in the event of a data breach affecting your information, we will notify you and applicable regulators within the timelines required by law.</li>
