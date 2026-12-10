@@ -52,6 +52,8 @@ test('every link and stylesheet on every page resolves, and every #anchor exists
   assert.deepEqual([...external].sort(), [
     'https://apps.apple.com/account/subscriptions',
     'https://getreelstudio.com/privacy',
+    'https://link.com/terms#sold-through-link-terms',
+    'https://link.com/terms/purchase-protections',
     'https://reportaproblem.apple.com',
   ])
 })
@@ -71,7 +73,7 @@ test('no page has an em dash', () => {
 test('terms and privacy only describe what the iPhone app does today', () => {
   for (const page of ['terms.html', 'privacy.html']) {
     const text = html(page).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
-    assert.doesNotMatch(text, /Stripe|Android|Google Play|Firebase|Sign in with (Apple|Google)|web application|LINK\.COM/i, page)
+    assert.doesNotMatch(text, /Android|Google Play|Firebase|Sign in with (Apple|Google)|web application/i, page)
   }
 })
 
@@ -79,7 +81,7 @@ test('the home, support and terms pages state the same three plans', () => {
   const plans = [
     ['Solo', '$149.99', '90 reels every 30 days'],
     ['Creator', '$399.99', '300 reels every 30 days'],
-    ['Agency', '$999.99', '900 reels every 30 days, up to 40 in a day'],
+    ['Agency', '$999.99', '900 reels every 30 days, up to 40 in any 24 hours'],
   ]
   for (const page of ['index.html', 'support.html', 'terms.html']) {
     const text = html(page).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
