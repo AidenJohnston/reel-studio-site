@@ -58,9 +58,13 @@ Use `<site>/terms.html` and `<site>/privacy.html` for the Stripe ToS and privacy
 ## Outshoot site
 
 `outshoot/` is a separate assets-only Worker named `outshoot-site` (`outshoot/wrangler.jsonc`) for the phone app's
-home page, `/support`, `/terms` and `/privacy`. No JavaScript, one stylesheet, system fonts. Each page is one HTML file,
+home page, `/support`, `/terms`, `/privacy` and `/licenses`. No JavaScript, one stylesheet, system fonts. Each page is one HTML file,
 and the copy is in that file. `terms.html` and `privacy.html` hold the phone-app legal text. The plan names, prices and limits appear on the home, support and
 terms pages, and a test fails if they differ.
+
+`licenses.html` is the open-source list that Terms section 4 points to: every open-source component inside the iPhone app,
+its license and copyright line, and each license text once. It is generated from the app's code for each app version, not
+written by hand; regenerate it when an app version changes its dependencies, and update the version and date at its top.
 
 Merging does not publish. Once `outshoot.studio` is a zone on the Cloudflare account, from `outshoot/`:
 

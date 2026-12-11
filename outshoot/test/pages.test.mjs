@@ -27,6 +27,17 @@ test('the four pages Apple and the app link to exist', () => {
   }
 })
 
+test('the open-source licenses page exists, says which app version it lists, and every page links to it', () => {
+  assert.ok(PAGES.includes('licenses.html'), 'licenses.html is missing')
+  const text = html('licenses.html').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+  assert.match(text, /App: Outshoot for iPhone, version \d+\.\d+\.\d+ List made: \d{4}-\d{2}-\d{2}/)
+  assert.match(text, /react-native \d/)
+  for (const page of PAGES) {
+    const footer = html(page).match(/<footer[\s\S]*<\/footer>/)?.[0] ?? ''
+    assert.match(footer, /href="\/licenses"/, `${page} has no footer link to the licenses page`)
+  }
+})
+
 test('every link and stylesheet on every page resolves, and every #anchor exists', () => {
   const external = new Set()
   for (const page of PAGES) {
@@ -38,7 +49,8 @@ test('every link and stylesheet on every page resolves, and every #anchor exists
         continue
       }
       if (/^https?:/.test(target) && !target.startsWith(ORIGIN)) {
-        external.add(target)
+        if (page === 'licenses.html') assert.match(target, /^https:\/\/[^\s]+$/, `${page}: ${target}`)
+        else external.add(target)
         continue
       }
       const url = new URL(target, `${ORIGIN}${page === 'index.html' ? '/' : `/${page.replace(/\.html$/, '')}`}`)
