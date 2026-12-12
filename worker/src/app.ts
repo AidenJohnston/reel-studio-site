@@ -43,6 +43,10 @@ export interface Env {
   STRIPE_WEBHOOK_SECRET?: string
   /** For the publish script only (src/admin.ts). Unset = no /admin routes. */
   ADMIN_SECRET?: string
+  /** The support mailbox (src/support.ts): a restricted key that may refund and cancel. Unset = no automatic refunds. */
+  STRIPE_REFUND_KEY?: string
+  /** Where the support mailbox forwards mail and refund summaries (a verified Email Routing destination). */
+  SUPPORT_FORWARD_TO?: string
 }
 
 export interface Deps {

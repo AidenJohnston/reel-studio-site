@@ -39,6 +39,18 @@ tells the app whether a newer version is out. No account, no cookie, no analytic
    `/source/<release>/` list them (from the Workers cache for five minutes, so a new folder takes up to five
    minutes to appear); https://getreelstudio.com/source.html says what each file is.
 
+## The support mailbox
+
+Email Routing sends `support@getreelstudio.com` to this Worker's `email` handler (`src/support.ts`). A message that
+asks for a refund or a cancel, from a sender Cloudflare authenticated (DMARC pass on the From domain), is handled at
+once by `src/refunds.ts`: every live subscription of that buyer is cancelled and their newest payment is refunded in
+full if it is under 60 days old. The buyer gets a reply in the same thread within seconds; the owner gets a summary
+(`[Refunded $20.00]`, `[Handled]` or `[Needs you]`) with Reply-To set to the buyer. Anything else (other questions,
+unverified senders, older or disputed payments, Stripe errors, no purchase found) reaches the owner, and a refund
+request among them gets a short "a person will finish it" reply. Secrets: `STRIPE_REFUND_KEY` (restricted: Customers,
+Charges and PaymentIntents read; Subscriptions and Refunds write) and `SUPPORT_FORWARD_TO` (a verified Email Routing
+destination). Without the key nothing is refunded and every request is passed to the owner.
+
 ## Who is entitled
 
 `src/records.ts` `entitlement()`, used by the update feed, `/d/`, the claim and "email me my link":
