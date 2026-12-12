@@ -83,7 +83,7 @@ export function compose(outcome: RefundOutcome | { kind: 'unverified' }, address
   if (outcome.kind === 'error') return person(`Stripe failed (${outcome.step}). Nothing or only part was done: check Stripe.`)
   if (outcome.kind === 'none')
     return {
-      reply: [hi, '', `We couldn't find a Reel Studio purchase under ${address}. If you paid with a different email address, reply with that address and we'll sort it out.`, ...CLOSE].join('\n'),
+      reply: [hi, '', `We couldn't find a Reel Studio purchase under ${address}. If you paid with a different email address, send your request to this address from that one, and it will go through within a minute. If you can't, reply with the address you paid with and a person will sort it out within one business day.`, ...CLOSE].join('\n'),
       summary: `No purchase found for ${address}. If they reply with another address, find it in Stripe.`,
       needsPerson: true
     }
