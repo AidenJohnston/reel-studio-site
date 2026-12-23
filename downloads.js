@@ -74,7 +74,7 @@ var ReelDownloads = (function () {
         if (timer) clearTimeout(timer);
         if (why === 'expired') { try { localStorage.removeItem(KEY); } catch (e) {} }
         var key = why === 'unpaid' ? 'unpaid' : why === 'unknown' ? 'unknown' : why === 'expired' ? 'expired' : why === 'ended' ? 'ended' : 'busy';
-        if (why === 'ended' && !messages.ended) messages.ended = 'This purchase no longer includes downloads: the subscription has ended or the payment was refunded. <a href="./#pricing">Subscribe again</a>, or email <a href="mailto:support@getreelstudio.com">support@getreelstudio.com</a> if you think this is a mistake.';
+        if (why === 'ended' && !messages.ended) messages.ended = 'This purchase no longer includes downloads: the subscription has ended or the payment was refunded. Email <a href="mailto:support@getreelstudio.com">support@getreelstudio.com</a> if you think this is a mistake.';
         fail(messages[key] || messages.busy);
         return null;
       });
