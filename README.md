@@ -17,6 +17,7 @@ domain root or under a subpath.
 | `wrangler.jsonc`, `site-worker.js`, `.assetsignore` | How Cloudflare serves this site (see below) |
 | `outshoot/` | The Outshoot phone-app site for `outshoot.studio`: home, support, terms, privacy, its own stylesheet and Worker. Not part of this site's assets (see `.assetsignore`). See "Outshoot site" below |
 | `worker/` | The Cloudflare Worker behind `dl.getreelstudio.com`: paid downloads, the update manifest, the release tool. Its own README |
+| `posting/` | The Cloudflare Worker that posts a finished reel to YouTube (staging: `post-staging.getreelstudio.com`). Its own README |
 
 ## License
 
@@ -29,7 +30,7 @@ license; `fonts/` keeps its own license.
 
 The site is an assets-only Cloudflare Worker named `reel-studio-site` (config: `wrangler.jsonc`), on custom domains
 `getreelstudio.com` and `www.getreelstudio.com`. `site-worker.js` redirects www to the bare domain and adds the
-security headers; `.assetsignore` keeps `worker/`, the config and this README off the site.
+security headers; `.assetsignore` keeps `worker/`, `posting/`, the config and this README off the site.
 
 Merging to `main` does not publish. After a merge, from this folder:
 
